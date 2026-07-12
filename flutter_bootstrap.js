@@ -33,6 +33,14 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"83675ed27633283e7fc296c8bca22e841224c096","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
+_flutter.buildConfig = {"engineRevision":"83675ed27633283e7fc296c8bca22e841224c096","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};
 
-_flutter.loader.load();
+
+// Keep any engine-requested fallback font on this origin. The app bundles its
+// supported UI, money, and Traditional Han fonts, so this path is only a safe
+// same-origin failure boundary for an unexpected unsupported glyph.
+_flutter.loader.load({
+  config: {
+    fontFallbackBaseUrl: 'assets/fonts/fallback/',
+  },
+});
