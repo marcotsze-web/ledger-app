@@ -1,0 +1,11 @@
+.DS_Store
+
+# Personal finance exports and databases must never enter this deployment repo.
+ledger-backup*.json
+*.ledger.json
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
